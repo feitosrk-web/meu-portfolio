@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ateliê4am | Portfólio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="particulas"></div>
+
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#contatos" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <div>
+            <img src="./img/projeto0.png" alt="Ícone do nmonacco" class="foto-perfil">
+            <h1>nmonacco</h1>
+            <p>Desenvolvedor Front End | Designer</p>
+        </div>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Olá! Sou um desenvolvedor e designer apaixonado por criar designs únicos, criativos, memoráveis e
+                cativantes.
+                Combino meu estilo com as características e personalidades que pedem, para proporcionar ao cliente uma
+                experiência incrível
+                e que impressione visualmente.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="projetos-titulos">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projetos-card">
+                <img src="./img/projeto5.png" alt="projeto1" class="projetos-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Banner</h3>
+                    <p class="paragrafo-projetos">
+                        Banners totalmente personalizados e únicos! Temos banners simples até os mais trabalhados.
+                    </p>
+                </div>
+
+            </div>
+            <div class="projetos-card">
+                <img src="./img/projeto6.jpg" alt="projeto2" class="projetos-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Ícones</h3>
+                    <p class="paragrafo-projetos">
+                        Ícones totalmente personalizados e únicos, com a sua cara e sua personalidade! Temos ícones
+                        simples até os mais trabalhados.
+                    </p>
+                </div>
+            </div>
+            <div class="projetos-card">
+                <img src="./img/projeto4.jpg" alt="projeto3" class="projetos-imagem">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Post</h3>
+                    <p class="paragrafo-projetos">
+                        Posts totalmente personalizados e únicos para redes sociais! Temos posts simples até os mais
+                        trabalhados.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em contato</h2>
+
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats (event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="6" id="mensagem"></textarea>
+            </div>
+
+            <button type="submit" class="botao-form">Enviar whatsapp</button>
+
+        </form>
+
+    </section>
+
+    <script>
+        function enviarWhats(event) {
+            event.preventDefault()
+
+            const nome = document.getElementById('nome').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone = '5581997555163';
+
+            const texto = `Olá, me chamo ${nome}! e gostaria de fazer um pedido. ${mensagem}  `
+            const msgformatada = encodeURIComponent(texto);
+
+            const url = `https://wa.me/${telefone}?text=${msgformatada}`;
+
+            console.log(url)
+
+            window.open(url, '_blank')
+
+        }
+
+
+
+        window.open(url, '_blank')
+    </script>
+
+
+</body>
+
+</html>
